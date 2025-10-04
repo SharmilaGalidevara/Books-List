@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bhakti Books Library</title>
+  <meta name="description" content="A simple books library themed for Lord Krishna, storing your collection in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="shortcut icon" href="logo.png" />
+</head>
+<body>
+  <div class="page-bg"></div>
+  <header class="app-header">
+    <div class="branding">
+      <div class="logo" aria-hidden="true"><img src="images/book icon.jpg" alt="Book" class="logo-img" /></div>
+      <div class="titles">
+        <h1>Bhakti Books Library</h1>
+        <p class="subtitle">In service of Sri Krishna and Srila Prabhupada</p>
+      </div>
+    </div>
+
+    <div class="header-search">
+      <input id="searchInput" type="search" placeholder="Search by title, author, or tags..." aria-label="Search books" />
+    </div>
+
+    <div class="actions">
+      <span id="authUserLabel" class="auth-user hide"></span>
+      <button id="signInBtn" class="btn hide">Sign In</button>
+      <button id="signOutBtn" class="btn hide">Sign Out</button>
+      <button id="addBookBtn" class="btn primary hide">+ Add Book</button>
+      <button id="adminBtn" class="icon-btn" title="Admin / Sign in" aria-label="Admin">
+        <img src="images/admin icon.png" alt="Admin" class="admin-icon" />
+      </button>
+    </div>
+  </header>
+
+  <nav class="section-nav">
+    <a href="#hero" class="nav-link is-active" data-section="hero">Home</a>
+    <a href="#all" class="nav-link" data-section="all">Books</a>
+    <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+  </nav>
+
+  <main class="container">
+    <section id="hero" class="hero">
+      <div class="hero-inner">
+        <h2>Hare Krishna Library</h2>
+        <p>Explore the timeless wisdom of the Bhagavad-gita, Srimad-Bhagavatam, and the teachings of Srila Prabhupada. Discover spiritual knowledge, practical guidance, and inspiration for your journey.</p>
+        <!-- hero actions removed per request -->
+      </div>
+    </section>
+
+    <!-- Remove empty state section -->
+
+    <!-- Remove Bhagavad-gita, Srimad-Bhagavatam, and Sri Caitanya-caritamrita sections -->
+
+    <section id="all" class="book-section">
+      <header class="sec-head">
+        <h3>All Books</h3>
+      </header>
+      <div class="grid" id="sec-all" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer" id="contact">
+    <div class="footer-inner">
+      <img src="logo.png" alt="Bhakti Books Logo" class="footer-logo" />
+      <div class="footer-text">
+        <p>Hare Krishna • Jai Srila Prabhupada</p>
+        <div class="social-row" aria-label="Social links">
+          <a href="https://www.instagram.com/bga_kl/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+            <img src="images/instagram icon.jpg" alt="Instagram" class="social-icon" />
+          </a>
+          <a href="https://www.youtube.com/@bga_kl/shorts" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+            <img src="images/youtube icon.jpg" alt="YouTube" class="social-icon" />
+          </a>
+          <a href="https://www.tiktok.com/tag/bgakl" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">
+            <img src="images/tiktok icon.png" alt="TikTok" class="social-icon" />
+          </a>
+        </div>
+        <hr />
+        <p class="contact">Contact: <a href="mailto:contact@bhaktibooks.local">contact@bhaktibooks.local</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin view -->
+  <section id="admin" class="container">
+    <header class="sec-head">
+      <h3>Admin • Users</h3>
+    </header>
+    <div class="card" style="padding:0; overflow:auto;">
+      <table class="users-table" id="usersTable">
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Role</th><th>Cart Items</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <dialog id="bookModal" class="modal">
+    <form id="bookForm" method="dialog" class="card">
+      <header class="modal-header">
+        <h3 id="modalTitle">Add Book</h3>
+        <button type="button" class="icon-btn" id="closeModalBtn" aria-label="Close">✕</button>
+      </header>
+
+      <div class="form-row">
+        <label for="title">Title</label>
+        <input id="title" name="title" type="text" required placeholder="e.g., Bhagavad-gita As It Is" />
+      </div>
+
+      <div class="form-row">
+        <label for="author">Author</label>
+        <input id="author" name="author" type="text" required placeholder="e.g., A.C. Bhaktivedanta Swami Prabhupada" />
+      </div>
+
+      <div class="form-row">
+        <label for="year">Year</label>
+        <input id="year" name="year" type="number" min="0" max="3000" placeholder="e.g., 1972" />
+      </div>
+
+      <div class="form-row">
+        <label for="tags">Tags</label>
+        <input id="tags" name="tags" type="text" placeholder="e.g., gita, philosophy, bhakti" />
+        <small>Comma-separated. Example: gita, bhakti, prabhupada</small>
+      </div>
+
+      <div class="form-row">
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Personal notes, edition details, etc."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn primary" id="saveBookBtn">Save</button>
+        <button type="button" class="btn" id="cancelBtn">Cancel</button>
+      </div>
+
+      <input type="hidden" id="bookId" name="bookId" />
+    </form>
+  </dialog>
+
+  <!-- Auth Modal -->
+  <dialog id="authModal" class="modal">
+    <form id="authForm" method="dialog" class="card">
+      <header class="modal-header">
+        <h3>SIGN IN</h3>
+        <button type="button" class="icon-btn" id="closeAuthBtn" aria-label="Close">✕</button>
+      </header>
+      <div class="form-row">
+        <label for="authEmail">Username or Email</label>
+        <input id="authEmail" name="email" type="text" required placeholder="name@example.com" />
+      </div>
+      <div class="form-row">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" name="password" type="password" required placeholder="••••••••" />
+      </div>
+      <div class="form-row">
+        <label><input type="checkbox" id="authRemember" name="remember" /> Remember Me</label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn primary" id="authSubmitBtn">Sign In</button>
+        <button type="button" class="btn" id="authCancelBtn">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Book Details Modal -->
+  <dialog id="bookDetailsModal" class="modal book-details-modal">
+    <div class="book-details-content">
+      <button type="button" class="icon-btn close-details-btn" aria-label="Close">✕</button>
+      <img class="details-cover" src="" alt="Book cover" />
+      <h2 class="details-title"></h2>
+      <h4 class="details-author"></h4>
+      <div class="details-extra"></div>
+    </div>
+  </dialog>
+
+  <template id="bookCardTemplate">
+    <article class="book-card">
+      <img class="book-cover" alt="Book cover" />
+      <div class="book-caption">
+        <div class="book-title"></div>
+      </div>
+      <!-- Hidden fields for legacy JS compatibility -->
+      <div class="book-year" style="display:none"></div>
+      <div class="book-author" style="display:none"></div>
+      <div class="book-tags" style="display:none"></div>
+      <div class="book-notes" style="display:none"></div>
+      <div class="book-actions">
+        <button class="btn sm" data-action="edit">Edit</button>
+        <button class="btn sm danger" data-action="delete">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <!-- Force-seed books from the books/ folder and post-render set covers -->
+  <script>
+    window.BOOK_FILES = [
+      'A Second Chance.avif',
+      'Beyond Birth and Death.avif',
+      'Bhagavad-gītā As It Is.avif',
+      'Civilization and Transcendence.avif',
+      'Dharma.jpg',
+      'Easy Journey to Other Planets.jpg',
+      'Kṛṣṇa, the Supreme Personality of Godhead.avif',
+      'Laws of Nature.jpg',
+      'Mahābhārata.avif',
+      'On the Way to Kṛṣṇa.avif',
+      'Perfect Questions, Perfect Answers.avif',
+      'Rāja-vidyā The King of Knowledge.avif',
+      'Rāmāyaṇa.avif',
+      'Teachings of Lord Caitanya.avif',
+      'Teachings of Lord Kapila.avif',
+      'Teachings of Queen Kuntī.avif',
+      'The Journey of Self-Discovery.avif',
+      'The Path of Perfection.avif',
+      'The Perfection of Yoga.avif',
+      'The Science of Self-Realization.avif',
+      'Śrī Brahma-saṁhitā.avif',
+      'Śrī Īśopaniṣad.avif',
+      'Śrīmad-Bhāgavatam.avif',
+    ];
+    (function seedNow(){
+      const books = (window.BOOK_FILES||[]).map((name, i) => ({
+        id: 'b_' + (Date.now() + i),
+        title: name.replace(/\.[^.]+$/, ''),
+        author: '',
+        year: undefined,
+        tags: [],
+        notes: '',
+        cover: 'books/' + name,
+      }));
+      localStorage.setItem('bhakti_books_v1', JSON.stringify(books));
+    })();
+  </script>
+
+  <!-- Fallback: render covers directly from BOOK_FILES into All Books grid -->
+  <script>
+    (function directGridRender(){
+      function renderDirect(){
+        const grid = document.getElementById('sec-all');
+        if (!grid || !Array.isArray(window.BOOK_FILES)) return;
+        grid.innerHTML = '';
+        const frag = document.createDocumentFragment();
+        window.BOOK_FILES.forEach(name => {
+          const title = name.replace(/\.[^.]+$/, '');
+          const card = document.createElement('article');
+          card.className = 'book-card';
+          card.innerHTML = `
+            <img class="book-cover" alt="${title}" src="books/${name}" />
+            <div class="book-caption"><div class="book-title">${title}</div></div>
+          `;
+          frag.appendChild(card);
+        });
+        grid.appendChild(frag);
+        const empty = document.getElementById('emptyState');
+        if (empty) empty.classList.add('hidden');
+      }
+      // Run after load to avoid conflicts with app render
+      window.addEventListener('load', () => setTimeout(renderDirect, 100));
+    })();
+  </script>
+
+  <script src="script.js"></script>
+
+  <script>
+    // After the app renders, attach cover images based on title
+    (function attachCovers(){
+      const map = () => Object.fromEntries((window.BOOK_FILES||[]).map(n => [n.replace(/\.[^.]+$/, ''), 'books/' + n]));
+      function apply(){
+        document.querySelectorAll('.book-card').forEach(card => {
+          const titleEl = card.querySelector('.book-title');
+          const img = card.querySelector('.book-cover');
+          if (!titleEl || !img) return;
+          const m = map();
+          const path = m[titleEl.textContent.trim()];
+          if (path) img.src = path;
+        });
+      }
+      window.addEventListener('load', () => setTimeout(apply, 60));
+      const obs = new MutationObserver(() => apply());
+      obs.observe(document.body, { subtree: true, childList: true });
+    })();
+  </script>
+</body>
+</html>
